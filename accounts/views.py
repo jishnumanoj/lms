@@ -3,11 +3,11 @@ from django.shortcuts import render
 # Create your views here.
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.generics import CreateAPIView
+from rest_framework.generics import CreateAPIView,RetrieveAPIView,UpdateAPIView
 from rest_framework import permissions,authentication
 
-from accounts.serializers import TrainerSerializer,TrainerProfileSerializer
-from accounts.models import TrainerProfile
+from accounts.serializers import TrainerSerializer,TrainerProfileSerializer,StudentSerializer,StudentProfileSerializer
+from accounts.models import TrainerProfile,StudentProfile
 
 
 class TrainerSignupView(CreateAPIView):
@@ -48,3 +48,23 @@ class TrainerProfileRetrieveUpdateView(APIView):
         else:
 
             return Response(serializer_instance.errors)
+
+
+
+#student
+
+class StudentSignupView(CreateAPIView):
+
+    serializer_class = StudentSerializer
+
+
+class StudentProfileRetrieveUpdateView(RetrieveAPIView,UpdateAPIView):
+
+    authentication_classes = [authentication.TokenAuthentication]
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    serializer_class = StudentProfileSerializer
+
+    def get_object(self):
+        return StudentProfile.objects.get(user=self.request.user)

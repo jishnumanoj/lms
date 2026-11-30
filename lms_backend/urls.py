@@ -19,6 +19,7 @@ from django.urls import path
 
 from accounts.views import TrainerSignupView
 from accounts.views import TrainerProfileRetrieveUpdateView
+from accounts.views import StudentSignupView,StudentProfileRetrieveUpdateView
 
 from rest_framework.authtoken.views import ObtainAuthToken
 
@@ -37,8 +38,9 @@ urlpatterns = [
 
     #accounts
     path('trainer/signup/',TrainerSignupView.as_view()),
-
     path('trainer/profile/',TrainerProfileRetrieveUpdateView.as_view()),
+    path('student/signup/',StudentSignupView.as_view()),
+    path('student/profile/',StudentProfileRetrieveUpdateView.as_view()),
 
     #token
     path('token/',ObtainAuthToken.as_view()),

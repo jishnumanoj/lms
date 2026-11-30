@@ -2,6 +2,8 @@ from django.db import models
 
 from django.contrib.auth.models import AbstractUser
 # Create your models here.
+from django.db.models.signals import post_save
+
 
 class User(AbstractUser):
 
@@ -48,7 +50,6 @@ class StudentProfile(models.Model):
         return f"StudentProfile: {self.user.username}"
 
 
-from django.db.models.signals import post_save
 
 def create_trainer_profile(sender,instance,created,**kwargs):
 
