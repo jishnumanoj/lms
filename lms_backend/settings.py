@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'course_management',
     'module_management',
     'lesson_management',
+    'enrollment_management',
+    
     
 
 ]
